@@ -362,15 +362,15 @@ public:
 		return wagons_[index];
 	}
 
-	size_t size(){
+	size_t size() const {
 		return wagons_.size();
 	}
 
-	size_t capacity(){
+	size_t capacity() const {
 		return locomotive_.max_wagons();
 	}
 
-	size_t seats(){
+	size_t seats() const {
 		return seats_;
 	}
 
@@ -459,15 +459,15 @@ public:
         return wagon;
 	}
 
-	size_t locomotives() {
+	size_t locomotives() const {
         return locomotive_counter_;
     }
 
-	size_t wagons() {
+	size_t wagons() const {
         return wagon_counter_;
     }
 
-	size_t wagons(WagonSeries series) {
+	size_t wagons(WagonSeries series) const {
 		auto it = wagons_.find(series);
 
 		if (it == wagons_.end() || it->second.empty())
@@ -534,7 +534,7 @@ public:
 
 	Dispatcher& operator=(Dispatcher&& other) = delete;
 
-	const Depot& yard(){
+	const Depot& yard() const {
 		return depot_;
 	}
 
