@@ -72,7 +72,7 @@ public:
         : seats_(trains_details::seats_from_type(type)),
           type_(type) {}
 
-    constexpr WagonSeries(WagonType type, size_t seats)
+    explicit constexpr WagonSeries(WagonType type, size_t seats)
         : seats_(seats),
           type_(type) {}
 
@@ -239,7 +239,7 @@ public:
         : designation_(""),
           max_wagons_(0) {}
 
-    Locomotive(std::string designation, size_t max_wagons)
+    explicit Locomotive(std::string designation, size_t max_wagons)
         : designation_(designation.empty() ? "?" : designation),
           max_wagons_(max_wagons) {}
 
@@ -521,7 +521,7 @@ public:
 	Dispatcher()
         : depot_(main_depot()) {}
 
-	Dispatcher(Depot& other)
+	explicit Dispatcher(Depot& other)
         : depot_(other) {}
 
 	Dispatcher(const Dispatcher& other)
