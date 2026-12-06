@@ -21,7 +21,7 @@ enum class WagonType {
 };
 
 // For printing a wagon type onto an output stream.
-std::ostream& operator<<(std::ostream& os, const WagonType& type) {
+inline std::ostream& operator<<(std::ostream& os, const WagonType& type) {
     if (type == WagonType::FIRST_CLASS) {
         os << "1 klasa";
     } else if (type == WagonType::SECOND_CLASS) {
@@ -86,7 +86,7 @@ private:
 };
 
 // For printing a wagon series onto an output stream.
-std::ostream& operator<<(std::ostream& os, const WagonSeries& series) {
+inline std::ostream& operator<<(std::ostream& os, const WagonSeries& series) {
     os << "[" << series.type() << ", miejsca: " << series.seats() << "]";
     return os;
 }
@@ -216,7 +216,7 @@ private:
 };
 
 // For printing a wagon onto an output stream.
-std::ostream& operator<<(std::ostream& os, const Wagon& wagon) {
+inline std::ostream& operator<<(std::ostream& os, const Wagon& wagon) {
     if (wagon) {
         os << "Wagon nr " << wagon.number() << " " << wagon.series();
     } else {
@@ -279,7 +279,7 @@ private:
 };
 
 // For printing a locomotive onto an output stream.
-std::ostream& operator<<(std::ostream& os, const Locomotive& locomotive) {
+inline std::ostream& operator<<(std::ostream& os, const Locomotive& locomotive) {
     if (locomotive) {
         os << locomotive.designation() << " (uciąg: " << locomotive.max_wagons() << ")";
     } else {
@@ -493,7 +493,7 @@ private:
 	size_t wagon_counter_ = 0;
 };
 
-Depot& main_depot() {
+inline Depot& main_depot() {
     static Depot depot = [] {
 		Depot result;
 
