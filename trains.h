@@ -126,7 +126,7 @@ public:
         }
     }
 
-    Wagon(WagonSeries series)
+    explicit Wagon(WagonSeries series)
         : series_(series),
           number_(build_new()) {}
 
